@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kollegio Fit</title>
+  <!-- dark background before sidebar.css loads — no white or cream flash -->
+  <style>html,body{background:#1a2b1e !important;margin:0;padding:0;}</style>
+  <link rel="stylesheet" href="sidebar.css" />
+</head>
+<body>
+
+<div class="kf-root" id="kf-root">
+
+  <!-- ── HEADER ─────────────────────────────────── -->
+  <header class="kf-header">
+
+    <div class="kf-header-top">
+      <!-- Logo mark SVG (Kollegio asterisk) -->
+      <svg class="kf-logo-mark" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="11" y1="2"    x2="11" y2="20"   stroke="#4db87a" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="2"  y1="11"   x2="20" y2="11"   stroke="#4db87a" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="4.4" y1="4.4" x2="17.6" y2="17.6" stroke="#4db87a" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="17.6" y1="4.4" x2="4.4" y2="17.6" stroke="#4db87a" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="kf-brand">kollegio</span>
+      <span class="kf-brand-label">fit</span>
+      <button class="kf-close" id="kf-close" title="Minimize">&#215;</button>
+    </div>
+
+    <div class="kf-header-college">
+      <div class="kf-college-name" id="kf-college-name">Loading...</div>
+      <div class="kf-status-row">
+        <span class="kf-badge" id="kf-badge">—</span>
+        <span class="kf-location" id="kf-location">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 7.5C5 7.5 2 5.2 2 3.8a3 3 0 116 0c0 1.4-3 3.7-3 3.7z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+          <span id="kf-location-text">—</span>
+        </span>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ── SCROLLABLE BODY ─────────────────────────── -->
+  <div class="kf-body" id="kf-body">
+
+    <!-- Loading placeholder -->
+    <div class="kf-loading" id="kf-loading">
+      <svg class="kf-loading-asterisk" width="44" height="44" viewBox="0 0 44 44" fill="none">
+        <line x1="22" y1="4" x2="22" y2="40" stroke="#4db87a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="4" y1="22" x2="40" y2="22" stroke="#4db87a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8.6" y1="8.6" x2="35.4" y2="35.4" stroke="#4db87a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="35.4" y1="8.6" x2="8.6" y2="35.4" stroke="#4db87a" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="kf-loading-copy">
+        <div class="kf-loading-title" id="kf-loading-title">Analyzing your fit…</div>
+        <div class="kf-loading-sub" id="kf-loading-sub">Checking academic, financial &amp; vibe match</div>
+      </div>
+    </div>
+
+    <!-- Main content (hidden until data arrives) -->
+    <div id="kf-content" style="display:none;">
+
+      <!-- 1. FIT SCORE ───────────────────────────── -->
+      <section class="kf-section">
+        <div class="kf-score-wrap">
+
+          <div class="kf-ring-container" id="kf-ring-container">
+            <svg class="kf-ring" viewBox="0 0 148 148">
+              <circle class="kf-ring-track" cx="74" cy="74" r="60"/>
+              <circle class="kf-ring-fill" id="kf-ring-fill" cx="74" cy="74" r="60"/>
+            </svg>
+            <div class="kf-ring-inner">
+              <span class="kf-ring-pct" id="kf-ring-pct">—</span>
+              <span class="kf-ring-label">Overall Fit</span>
+            </div>
+          </div>
+
+          <div class="kf-sub-scores">
+            <!-- Academic -->
+            <div class="kf-sub">
+              <div class="kf-sub-dot academic"></div>
+              <span class="kf-sub-label">Academic</span>
+              <div class="kf-bar-track">
+                <div class="kf-bar-fill academic" id="kf-bar-academic"></div>
+              </div>
+              <span class="kf-sub-pct" id="kf-pct-academic">—</span>
+            </div>
+            <!-- Financial -->
+            <div class="kf-sub">
+              <div class="kf-sub-dot financial"></div>
+              <span class="kf-sub-label">Financial</span>
+              <div class="kf-bar-track">
+                <div class="kf-bar-fill financial" id="kf-bar-financial"></div>
+              </div>
+              <span class="kf-sub-pct" id="kf-pct-financial">—</span>
+            </div>
+            <!-- Vibe -->
+            <div class="kf-sub">
+              <div class="kf-sub-dot vibe"></div>
+              <span class="kf-sub-label">Vibe</span>
+              <div class="kf-bar-track">
+                <div class="kf-bar-fill vibe" id="kf-bar-vibe"></div>
+              </div>
+              <span class="kf-sub-pct" id="kf-pct-vibe">—</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. QUICK STATS ─────────────────────────── -->
+      <section class="kf-section">
+        <h3 class="kf-section-title">Quick Stats</h3>
+
+        <div class="kf-stats-grid">
+          <div class="kf-stat">
+            <span class="kf-stat-icon">🎯</span>
+            <div>
+              <div class="kf-stat-value" id="kf-acceptance">—</div>
+              <div class="kf-stat-label">Acceptance</div>
+            </div>
+          </div>
+          <div class="kf-stat">
+            <span class="kf-stat-icon">💰</span>
+            <div>
+              <div class="kf-stat-value" id="kf-aid">—</div>
+              <div class="kf-stat-label">Avg Aid</div>
+            </div>
+          </div>
+          <div class="kf-stat">
+            <span class="kf-stat-icon">🏙</span>
+            <div>
+              <div class="kf-stat-value" id="kf-setting">—</div>
+              <div class="kf-stat-label">Setting</div>
+            </div>
+          </div>
+          <div class="kf-stat">
+            <span class="kf-stat-icon">👥</span>
+            <div>
+              <div class="kf-stat-value" id="kf-size">—</div>
+              <div class="kf-stat-label">Students</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kf-programs" id="kf-programs"></div>
+
+      </section>
+
+      <!-- 3. APPLICATION CHECKLIST ───────────────── -->
+      <section class="kf-section">
+        <h3 class="kf-section-title">Application Checklist</h3>
+        <div class="kf-checklist" id="kf-checklist"></div>
+      </section>
+
+      <!-- 4. YOUR PROFILE VS. THEIRS ─────────────── -->
+      <section class="kf-section" id="kf-compare-section">
+        <h3 class="kf-section-title">Your Profile vs. Theirs</h3>
+        <div class="kf-compare-rows" id="kf-compare-rows"></div>
+      </section>
+
+      <!-- 5. ACTIONS ────────────────────────────── -->
+      <div class="kf-actions">
+        <button class="kf-btn-primary" id="kf-add-btn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="kf-btn-label">Add to My Kollegio List</span>
+        </button>
+        <a class="kf-btn-secondary" href="https://app.kollegio.ai/colleges" target="_blank" rel="noopener">
+          View in Kollegio &rarr;
+        </a>
+      </div>
+
+    </div><!-- /kf-content -->
+
+  </div><!-- /kf-body -->
+
+  <!-- ── FOOTER ──────────────────────────────────── -->
+  <footer class="kf-footer">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <line x1="7" y1="1" x2="7" y2="13" stroke="#4db87a" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="1" y1="7" x2="13" y2="7" stroke="#4db87a" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="2.8" y1="2.8" x2="11.2" y2="11.2" stroke="#4db87a" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="11.2" y1="2.8" x2="2.8" y2="11.2" stroke="#4db87a" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span class="kf-footer-text">Powered by</span>
+    <span class="kf-footer-brand">Kollegio</span>
+  </footer>
+
+</div><!-- /kf-root -->
+
+<script src="sidebar.js"></script>
+</body>
+</html>

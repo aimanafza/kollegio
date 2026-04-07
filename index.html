@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kollegio — UX Audit & Product Proposal</title>
+  <style>
+    :root {
+      --green: #1a3a2a;
+      --green-mid: #2d5a3d;
+      --green-light: #4a8c5c;
+      --green-accent: #3d7a4f;
+      --cream: #f5f2eb;
+      --cream-dark: #ede9df;
+      --pink: #e8759a;
+      --text: #1a1a1a;
+      --text-muted: #6b6b6b;
+      --text-light: #999;
+      --border: #d9d4c7;
+      --red: #c0392b;
+      --amber: #d4820a;
+      --radius: 12px;
+      --radius-sm: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────── */
+    .hero {
+      background: var(--green);
+      color: #fff;
+      padding: 80px 48px 64px;
+    }
+    .hero-inner { max-width: 840px; margin: 0 auto; }
+    .hero-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: #7ec89a; }
+    .hero-sub {
+      font-size: 18px;
+      color: #a8c9b3;
+      max-width: 560px;
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item { font-size: 13px; color: #7a9e88; }
+    .hero-meta-item strong { color: #c8e6d2; display: block; font-size: 15px; }
+
+    /* ─── INTRO ─────────────────────────────────────────────── */
+    .intro {
+      background: var(--green-mid);
+      color: #d4e8dc;
+      padding: 48px;
+    }
+    .intro-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .intro-inner em { color: #7ec89a; font-style: normal; font-weight: 500; }
+
+    /* ─── TLDR ──────────────────────────────────────────────── */
+    .tldr {
+      background: #fff;
+      padding: 56px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tldr-inner { max-width: 840px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 12px;
+    }
+    .tldr h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+      color: var(--green);
+    }
+    .tldr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .tldr-stat {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .tldr-stat .number {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .tldr-stat .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .findings-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .findings-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .findings-list li::before {
+      content: "→";
+      color: var(--green-light);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ─── ISSUES ────────────────────────────────────────────── */
+    .issues { padding: 0; }
+
+    .issue {
+      padding: 64px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .issue:nth-child(even) { background: #fff; }
+    .issue:nth-child(odd) { background: var(--cream); }
+
+    .issue-inner { max-width: 840px; margin: 0 auto; }
+
+    .issue-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .issue-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .issue-title-block { flex: 1; }
+    .issue-severity {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .sev-critical { background: #fde8e6; color: var(--red); }
+    .sev-high     { background: #fef3e2; color: var(--amber); }
+    .sev-medium   { background: #e8f4ec; color: var(--green-accent); }
+
+    .issue-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--green);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .issue-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Screenshot zone */
+    .screenshot-zone {
+      background: var(--green);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .screenshot-zone .ss-label {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    /* Browser chrome mockup */
+    .browser-chrome {
+      background: #2a4a3a;
+      border-radius: 8px 8px 0 0;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0;
+    }
+    .browser-dots { display: flex; gap: 5px; }
+    .browser-dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .bd-red { background: #e05252; }
+    .bd-yellow { background: #e0b352; }
+    .bd-green { background: #52c27a; }
+    .browser-url {
+      flex: 1;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      font-family: monospace;
+    }
+
+    /* UI mockup panel */
+    .ui-mockup {
+      background: #f5f2eb;
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Annotation overlays */
+    .annotation {
+      position: absolute;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      z-index: 10;
+    }
+    .ann-bubble {
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .ann-bubble.amber { background: var(--amber); }
+    .ann-line {
+      width: 1px;
+      background: var(--red);
+      height: 32px;
+      position: absolute;
+    }
+
+    /* Three-column cards layout mockup */
+    .mock-page {
+      display: flex;
+      min-height: 240px;
+    }
+    .mock-sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      font-size: 11px;
+    }
+    .mock-sidebar h4 { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .mock-main { flex: 1; padding: 16px; background: var(--cream); }
+    .mock-main h4 { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; }
+
+    .mock-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--text);
+    }
+    .mock-toggle {
+      width: 36px; height: 20px;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+    }
+    .mock-toggle::after {
+      content: '';
+      position: absolute;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      transition: left 0.2s;
+    }
+    .mock-toggle.off { background: #2d2d2d; }
+    .mock-toggle.off::after { left: 3px; }
+    .mock-toggle.on { background: #3d7a4f; }
+    .mock-toggle.on::after { left: 19px; }
+
+    .mock-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .mock-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      font-size: 10px;
+    }
+    .mock-card-name { font-weight: 700; margin-bottom: 3px; font-size: 11px; }
+    .mock-card-loc { color: var(--text-muted); margin-bottom: 6px; font-size: 9px; }
+    .mock-skeleton {
+      height: 10px;
+      background: linear-gradient(90deg, #e8e4dc 25%, #d4d0c8 50%, #e8e4dc 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .mock-skeleton.short { width: 60%; }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .mock-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+    }
+    .badge-target { background: #e8f4ec; color: #3d7a4f; }
+    .badge-safety { background: #e8f0fc; color: #3a5fa8; }
+    .badge-reach  { background: #fdf0e0; color: #b86b00; }
+    .badge-broken { background: #fde8e6; color: var(--red); }
+
+    .mock-match { font-size: 16px; font-weight: 800; color: var(--green); margin-top: 6px; }
+
+    /* ─── Three-col layout ──────────────────────────── */
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    @media (max-width: 700px) { .three-col { grid-template-columns: 1fr; } }
+
+    .col-block {
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .col-block h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .col-block.what h4  { color: var(--red); }
+    .col-block.why h4   { color: var(--amber); }
+    .col-block.fix h4   { color: var(--green-accent); }
+    .col-block p { font-size: 14px; line-height: 1.65; color: var(--text); }
+
+    .metric-bar {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+    .metric-items {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .metric-item {
+      text-align: center;
+    }
+    .metric-item .val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+    .metric-item .desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ─── EXTENSION PROPOSAL ────────────────────────────────── */
+    .extension {
+      background: var(--green);
+      color: #fff;
+      padding: 80px 48px;
+    }
+    .extension-inner { max-width: 840px; margin: 0 auto; }
+    .extension .section-label { color: var(--green-light); }
+    .extension h2 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+    .extension h2 span { color: #7ec89a; }
+    .extension .sub {
+      font-size: 17px;
+      color: #a8c9b3;
+      max-width: 520px;
+      line-height: 1.65;
+      margin-bottom: 48px;
+    }
+    .ext-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+    .ext-feature {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+    }
+    .ext-feature .icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .ext-feature h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e0f0e8;
+      margin-bottom: 8px;
+    }
+    .ext-feature p {
+      font-size: 13px;
+      color: #8ab89a;
+      line-height: 1.6;
+    }
+
+    /* Mockup extension popup */
+    .ext-popup-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 40px 0;
+    }
+    .ext-popup {
+      background: #1a1a1a;
+      border-radius: 12px;
+      width: 320px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+      font-size: 12px;
+    }
+    .ext-popup-header {
+      background: var(--green);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ext-popup-header .logo {
+      font-weight: 800;
+      font-size: 14px;
+      color: #7ec89a;
+    }
+    .ext-popup-header .page-info {
+      font-size: 11px;
+      color: #a8c9b3;
+      flex: 1;
+    }
+    .ext-popup-body { padding: 16px; }
+    .ext-section { margin-bottom: 16px; }
+    .ext-section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    .ext-pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ext-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .ep-green { background: #1c3b28; color: #7ec89a; }
+    .ep-amber { background: #3b2d10; color: #d4820a; }
+    .ep-blue  { background: #101d3b; color: #6a9fd4; }
+
+    .ext-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: #252525;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .ext-metric-row .key { color: #aaa; font-size: 11px; }
+    .ext-metric-row .val { color: #e0f0e8; font-weight: 700; font-size: 12px; }
+
+    .ext-cta {
+      background: var(--green-accent);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* ─── UX FLOW STEPS ─────────────────────────────────────── */
+    .ux-flow {
+      display: flex;
+      gap: 0;
+      margin: 48px 0 44px;
+      position: relative;
+    }
+    .ux-flow::before {
+      content: '';
+      position: absolute;
+      top: 27px;
+      left: 80px;
+      right: 80px;
+      height: 1px;
+      background: linear-gradient(to right, rgba(126,200,154,0), rgba(126,200,154,0.35), rgba(126,200,154,0));
+    }
+    .ux-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      position: relative;
+    }
+    .ux-step-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.13);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .ux-step-num {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #4db87a;
+      color: #1a2b1e;
+      font-size: 8px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ux-step-title { font-size: 13px; font-weight: 700; color: #fff; }
+    .ux-step-sub { font-size: 11px; color: rgba(255,255,255,0.40); max-width: 130px; line-height: 1.45; }
+
+    /* ─── BROWSER SCENE ──────────────────────────────────────── */
+    .kf-browser-scene {
+      margin: 0 0 36px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.55);
+    }
+    .kf-browser-bar {
+      background: #2a2a2a;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .kf-browser-dots { display: flex; gap: 5px; }
+    .kf-browser-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .kf-browser-dots .r { background: #ff5f57; }
+    .kf-browser-dots .y { background: #ffbd2e; }
+    .kf-browser-dots .g { background: #28c840; }
+    .kf-browser-url {
+      flex: 1;
+      background: #1a1a1a;
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: #777;
+      font-family: monospace;
+    }
+    .kf-browser-content {
+      background: #0d1117;
+      position: relative;
+      height: 500px;
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+    }
+    .kf-page-bg {
+      flex: 1;
+      background: linear-gradient(160deg, #0c0f14 0%, #12181f 60%, #0c0f14 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      position: relative;
+    }
+    .kf-page-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 30% 40%, rgba(77,184,122,0.04) 0%, transparent 60%);
+    }
+    .kf-page-content { text-align: center; position: relative; z-index: 1; }
+    .kf-page-crest { font-size: 44px; margin-bottom: 14px; opacity: 0.85; }
+    .kf-page-headline { font-size: 22px; font-weight: 800; color: rgba(255,255,255,0.80); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .kf-page-sub { font-size: 12px; color: rgba(255,255,255,0.30); letter-spacing: 0.04em; }
+
+    /* ─── KOLLEGIO FIT PANEL MOCKUP ──────────────────────────── */
+    .kf-panel-mock {
+      width: 280px;
+      flex-shrink: 0;
+      background: #f4f0e6;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 48px rgba(0,0,0,0.55);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      border-radius: 12px 0 0 12px;
+      overflow: hidden;
+    }
+    .kf-mock-header { background: #1a2b1e; padding: 0 11px; flex-shrink: 0; }
+    .kf-mock-top {
+      display: flex; align-items: center; gap: 6px; height: 38px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .kf-mock-brand { font-size: 11px; font-weight: 800; color: #4db87a; letter-spacing: -0.01em; }
+    .kf-mock-brand-label { font-size: 9px; color: rgba(255,255,255,0.28); margin-left: 1px; }
+    .kf-mock-close {
+      margin-left: auto;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: rgba(255,255,255,0.35); cursor: pointer;
+    }
+    .kf-mock-college { padding: 7px 0; }
+    .kf-mock-college-name { font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 4px; line-height: 1.2; }
+    .kf-mock-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 8px; font-weight: 700;
+      padding: 2px 6px; border-radius: 10px;
+      background: #fdf0e0; color: #c97000; margin-right: 6px;
+    }
+    .kf-mock-loc { font-size: 8px; color: rgba(255,255,255,0.32); }
+    .kf-mock-body { flex: 1; overflow-y: auto; background: #f4f0e6; }
+    .kf-mock-section { padding: 9px 11px; border-bottom: 1px solid #e8e4dc; }
+    .kf-mock-section:last-child { border-bottom: none; }
+    .kf-mock-section-title {
+      font-size: 7.5px; font-weight: 700; letter-spacing: 0.10em;
+      text-transform: uppercase; color: #717171; margin-bottom: 8px;
+    }
+    .kf-mock-score-wrap { display: flex; flex-direction: column; align-items: center; padding: 4px 0; }
+    .kf-mock-ring-container { position: relative; width: 88px; height: 88px; margin-bottom: 10px; }
+    .kf-mock-ring { width: 88px; height: 88px; transform: rotate(-90deg); }
+    .kf-mock-ring-track { fill: none; stroke: #e8e4dc; stroke-width: 7; }
+    .kf-mock-ring-fill {
+      fill: none; stroke: #2d6a42; stroke-width: 7; stroke-linecap: round;
+      stroke-dasharray: 238.76; /* 2π×38 */
+      stroke-dashoffset: 238.76;
+      animation: kf-ring-in 1.4s 0.3s cubic-bezier(0.4,0,0.2,1) forwards;
+    }
+    @keyframes kf-ring-in {
+      from { stroke-dashoffset: 238.76; }
+      to   { stroke-dashoffset: 52.53; } /* (1-0.78)×238.76 */
+    }
+    .kf-mock-ring-inner {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .kf-mock-ring-pct { font-size: 21px; font-weight: 900; color: #1a1a1a; letter-spacing: -0.04em; line-height: 1; }
+    .kf-mock-ring-lbl { font-size: 7.5px; font-weight: 500; color: #717171; margin-top: 2px; }
+    .kf-mock-subs { width: 100%; display: flex; flex-direction: column; gap: 5px; }
+    .kf-mock-sub { display: flex; align-items: center; gap: 6px; }
+    .kf-mock-sub-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+    .kf-mock-sub-dot.a { background: #3b7dd8; }
+    .kf-mock-sub-dot.f { background: #8b5cf6; }
+    .kf-mock-sub-dot.v { background: #e8759a; }
+    .kf-mock-sub-lbl { font-size: 9px; font-weight: 500; color: #1a1a1a; width: 44px; flex-shrink: 0; }
+    .kf-mock-bar-track { flex: 1; height: 4px; background: #e8e4dc; border-radius: 2px; overflow: hidden; }
+    .kf-mock-bar { height: 100%; border-radius: 2px; width: 0%; }
+    .kf-mock-bar.a { background: #3b7dd8; animation: kf-bar-a 1.2s 0.6s cubic-bezier(0.4,0,0.2,1) forwards; }
+    .kf-mock-bar.f { background: #8b5cf6; animation: kf-bar-f 1.2s 0.7s cubic-bezier(0.4,0,0.2,1) forwards; }
+    .kf-mock-bar.v { background: #e8759a; animation: kf-bar-v 1.2s 0.8s cubic-bezier(0.4,0,0.2,1) forwards; }
+    @keyframes kf-bar-a { to { width: 85%; } }
+    @keyframes kf-bar-f { to { width: 68%; } }
+    @keyframes kf-bar-v { to { width: 81%; } }
+    .kf-mock-sub-pct { font-size: 9px; font-weight: 700; color: #1a1a1a; width: 20px; text-align: right; flex-shrink: 0; }
+    .kf-mock-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 7px; }
+    .kf-mock-stat {
+      background: #fff; border: 1px solid #d9d4c7; border-radius: 5px; padding: 6px 7px;
+    }
+    .kf-mock-stat-val { font-size: 10px; font-weight: 700; color: #1a1a1a; line-height: 1.2; }
+    .kf-mock-stat-lbl { font-size: 7px; color: #717171; }
+    .kf-mock-chips { display: flex; flex-wrap: wrap; gap: 3px; }
+    .kf-mock-chip {
+      font-size: 8px; font-weight: 600; padding: 2px 6px; border-radius: 10px;
+      background: #fff; border: 1px solid #d9d4c7; color: #717171;
+    }
+    .kf-mock-check-item {
+      display: flex; align-items: flex-start; gap: 7px;
+      padding: 5px 0; border-bottom: 1px solid #e8e4dc;
+    }
+    .kf-mock-check-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .kf-mock-check-icon {
+      width: 18px; height: 18px; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; flex-shrink: 0;
+    }
+    .kfi-essay  { background: #e8f0fc; color: #3b7dd8; }
+    .kfi-test   { background: #f0e8fc; color: #8b5cf6; }
+    .kfi-dead   { background: #fdf0e0; color: #c97000; }
+    .kf-mock-check-lbl { font-size: 9px; font-weight: 600; color: #1a1a1a; line-height: 1.2; }
+    .kf-mock-check-sub { font-size: 7.5px; color: #717171; margin-top: 1px; }
+    .kf-mock-today {
+      display: inline-block; font-size: 6.5px; font-weight: 700;
+      padding: 1px 4px; border-radius: 5px; background: #fdf0e0; color: #c97000; margin-left: 3px;
+    }
+    .kf-mock-actions { padding: 7px 11px 9px; }
+    .kf-mock-btn {
+      width: 100%; padding: 8px; background: #2d6a42; color: #fff;
+      border-radius: 7px; font-size: 10px; font-weight: 700; text-align: center;
+    }
+    .kf-mock-footer {
+      background: #1a2b1e; padding: 6px 11px;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .kf-mock-footer-txt { font-size: 8px; color: rgba(255,255,255,0.28); }
+    .kf-mock-footer-brand { font-size: 8px; font-weight: 800; color: #4db87a; }
+
+    /* ─── COLLAPSED TAB ROW ──────────────────────────────────── */
+    .kf-tab-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .kf-tab-preview {
+      width: 52px; height: 76px;
+      background: #1a2b1e;
+      border-radius: 12px 0 0 12px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: -3px 0 14px rgba(0,0,0,0.4);
+      border: 1px solid rgba(77,184,122,0.14);
+      border-right: none;
+      flex-shrink: 0;
+    }
+    .kf-tab-preview-inner { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .kf-tab-preview-score { font-size: 16px; font-weight: 900; color: #4db87a; letter-spacing: -0.03em; line-height: 1; }
+    .kf-tab-preview-label { font-size: 6.5px; font-weight: 700; color: rgba(255,255,255,0.28); text-transform: uppercase; letter-spacing: 0.08em; text-align: center; line-height: 1.3; }
+    .kf-tab-desc { font-size: 13px; color: rgba(255,255,255,0.60); line-height: 1.55; }
+    .kf-tab-desc strong { color: rgba(255,255,255,0.85); }
+
+    /* ─── DEMO BOX ───────────────────────────────────────────── */
+    .demo-box {
+      background: rgba(77,184,122,0.07);
+      border: 1px solid rgba(77,184,122,0.22);
+      border-radius: 12px;
+      padding: 26px 28px;
+      margin-top: 28px;
+    }
+    .demo-box-title {
+      font-size: 11px; font-weight: 800; color: #7ec89a;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 18px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .demo-steps { display: flex; flex-direction: column; gap: 11px; }
+    .demo-step { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: rgba(255,255,255,0.70); line-height: 1.5; }
+    .demo-step-n {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(77,184,122,0.18); color: #4db87a;
+      font-size: 9px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .demo-step code {
+      background: rgba(0,0,0,0.3); padding: 1px 6px;
+      border-radius: 4px; font-size: 11px; color: #7ec89a;
+    }
+    .demo-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: rgba(77,184,122,0.08);
+      border-radius: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+    .demo-note strong { color: #7ec89a; }
+
+    /* ─── CLOSE ─────────────────────────────────────────────── */
+    .close {
+      background: var(--cream-dark);
+      border-top: 1px solid var(--border);
+      padding: 64px 48px;
+      text-align: center;
+    }
+    .close-inner { max-width: 640px; margin: 0 auto; }
+    .close h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--green);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .close p { font-size: 16px; color: var(--text-muted); line-height: 1.7; }
+    .close-sig {
+      margin-top: 40px;
+      font-size: 14px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .close-sig strong { color: var(--text); }
+
+    /* ─── DIVIDER ───────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 700px) {
+      .hero, .intro, .tldr, .issue, .extension, .close { padding: 40px 24px; }
+      .issue-header { flex-direction: column; gap: 12px; }
+      .mock-card-grid { grid-template-columns: 1fr 1fr; }
+      .mock-sidebar { display: none; }
+      .metric-bar { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ─── COMPARE TABLE ─────────────────────────────────────── */
+    .compare-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 13px; }
+    .compare-table th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .compare-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table .before { color: var(--red); }
+    .compare-table .after  { color: var(--green-accent); }
+
+    /* Toggle visual comparison */
+    .toggle-compare {
+      display: flex;
+      gap: 32px;
+      margin: 24px 0;
+      flex-wrap: wrap;
+    }
+    .toggle-example {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .toggle-example .te-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .toggle-row-demo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Sort by UX diagram */
+    .architecture-diagram {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 24px;
+      font-size: 12px;
+    }
+    .arch-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .arch-row:last-child { border-bottom: none; }
+    .arch-indent { padding-left: 24px; }
+    .arch-icon { width: 20px; text-align: center; flex-shrink: 0; }
+    .arch-name { flex: 1; font-weight: 600; }
+    .arch-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .at-filter { background: #e8f4ec; color: var(--green-accent); }
+    .at-sort   { background: #e8effc; color: #3a5fa8; }
+    .at-bug    { background: #fde8e6; color: var(--red); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-label">UX Audit &amp; Product Proposal</p>
+    <h1>Kollegio has great bones.<br /><span>Five issues are hiding them.</span></h1>
+    <p class="hero-sub">
+      A first-principles audit of the college discovery flow — with annotated findings,
+      specific fixes, projected impact metrics, and a product proposal.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>5</strong> Issues Found</div>
+      <div class="hero-meta-item"><strong>Critical</strong> Severity Range</div>
+      <div class="hero-meta-item"><strong>1</strong> Product Proposal</div>
+      <div class="hero-meta-item"><strong>app.kollegio.ai</strong> Audited</div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ INTRO ══════════ -->
+<section class="intro">
+  <div class="intro-inner">
+    I spent time inside Kollegio's college discovery flow — clicking every filter,
+    toggling every switch, watching every loading state and found couple of issues worth noticing.
+  </div>
+</section>
+
+<!-- ══════════ TLDR ══════════ -->
+<section class="tldr">
+  <div class="tldr-inner">
+    <p class="section-label">TL;DR</p>
+    <h2>Five issues, one broken first impression</h2>
+
+    <div class="tldr-grid">
+      <div class="tldr-stat">
+        <div class="number">∞</div>
+        <div class="label">Skeleton load time on All tab</div>
+      </div>
+      <div class="tldr-stat">
+        <div class="number">2</div>
+        <div class="label">Toggle states that look identical but aren't</div>
+      </div>
+      <div class="tldr-stat">
+        <div class="number">0</div>
+        <div class="label">Search in a 51-item state dropdown</div>
+      </div>
+      <div class="tldr-stat">
+        <div class="number">71%</div>
+        <div class="label">Match score shared by 4+ different schools</div>
+      </div>
+    </div>
+
+    <ul class="findings-list">
+      <li><strong>All tab never loads</strong> — college cards stay in infinite skeleton state on page load</li>
+      <li><strong>Toggle OFF looks like toggle ON</strong> — dark background in off-state creates false confidence in filter state</li>
+      <li><strong>"Clear" navigates away</strong> — instead of resetting filters, it redirects to the Discover tab</li>
+      <li><strong>Sort By is buried inside Filter By</strong> — two different UX jobs sharing one sidebar with duplicate section names</li>
+      <li><strong>Match scores lack discrimination</strong> — multiple unrelated schools share the same percentage, undermining the algorithm's perceived value</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ ISSUES ══════════ -->
+<section class="issues">
+
+  <!-- ── Issue 1 ── -->
+  <div class="issue">
+    <div class="issue-inner">
+      <div class="issue-header">
+        <div class="issue-number">1</div>
+        <div class="issue-title-block">
+          <span class="issue-severity sev-critical">Critical</span>
+          <h2 class="issue-title">The All tab never loads</h2>
+          <p class="issue-subtitle">College cards stay in infinite skeleton state — no data, no error, no escape</p>
+        </div>
+      </div>
+
+      <!-- Mockup -->
+      <div class="screenshot-zone">
+        <div class="browser-chrome">
+          <div class="browser-dots">
+            <span class="bd-red"></span><span class="bd-yellow"></span><span class="bd-green"></span>
+          </div>
+          <div class="browser-url">app.kollegio.ai/colleges</div>
+        </div>
+        <div class="ui-mockup">
+          <div style="background:#f5f2eb; padding:16px 12px 0; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #d9d4c7;">
+            <div style="display:flex; gap:24px; font-size:12px;">
+              <span style="font-weight:800;color:#1a3a2a; border-bottom:2px solid #1a3a2a; padding-bottom:10px;">All</span>
+              <span style="color:#999; padding-bottom:10px;">Discover</span>
+              <span style="color:#999; padding-bottom:10px;">Your List</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:11px;padding-bottom:10px;">
+              <div style="width:180px;background:#fff;border:1px solid #d9d4c7;border-radius:6px;padding:6px 10px;color:#aaa;">Search for colleges…</div>
+              <div style="background:#fff;border:1px solid #d9d4c7;border-radius:6px;padding:6px 12px;font-size:11px;color:#666;">Status ▾</div>
+            </div>
+          </div>
+          <div class="mock-page">
+            <div class="mock-sidebar">
+              <h4>Filter by</h4>
+              <div class="mock-toggle-row">East Coast <div class="mock-toggle off"></div></div>
+              <div class="mock-toggle-row">West Coast <div class="mock-toggle off"></div></div>
+              <div style="height:1px;background:#e8e4dc;margin:10px 0;"></div>
+              <div style="font-size:10px;color:#999;margin-bottom:6px;">Institution type</div>
+              <div style="font-size:11px;color:#aaa;margin-bottom:3px;">☐ 2 Year</div>
+              <div style="font-size:11px;color:#aaa;margin-bottom:3px;">☐ 4 Year</div>
+              <div style="font-size:11px;color:#aaa;margin-bottom:3px;">☐ 5 Year</div>
+            </div>
+            <div class="mock-main">
+              <div class="mock-card-grid">
+                <div class="mock-card">
+                  <div class="mock-skeleton"></div>
+                  <div class="mock-skeleton short"></div>
+                  <div style="height:8px;"></div>
+                  <div class="mock-skeleton"></div>
+                </div>
+                <div class="mock-card">
+                  <div class="mock-skeleton"></div>
+                  <div class="mock-skeleton short"></div>
+                  <div style="height:8px;"></div>
+                  <div class="mock-skeleton"></div>
+                </div>
+                <div class="mock-card">
+                  <div class="mock-skeleton"></div>
+                  <div class="mock-skeleton short"></div>
+                  <div style="height:8px;"></div>
+                  <div class="mock-skeleton"></div>
+                </div>
+              </div>
+              <!-- Annotation -->
+              <div style="margin-top:16px;background:#fde8e6;border:1px solid #f5b8b2;border-radius:6px;padding:10px 12px;font-size:11px;color:#c0392b;font-weight:600;">
+                ⚠ Loading indefinitely — page readyState: complete but 72 skeleton elements persist. No error state shown.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="col-block what">
+          <h4>What's broken</h4>
+          <p>On fresh load, the All tab shows shimmer skeleton cards that never resolve. The page reports <code>readyState: complete</code>, no API errors surface, and there's no empty state or error message — just permanent loading placeholders.</p>
+        </div>
+        <div class="col-block why">
+          <h4>Why it matters</h4>
+          <p>The All tab is the default landing view. For a new or returning user, this is their first interaction with the product's core feature. A blank loading state with no feedback destroys confidence and reads as "the app is broken."</p>
+        </div>
+        <div class="col-block fix">
+          <h4>The fix</h4>
+          <p>Audit the initial data fetch: ensure the colleges query fires with no active filters on mount. Add a timeout-based error state after 5s: "Couldn't load colleges — try refreshing." Set toggles to a known default of <code>false</code> (not ambiguous) at initialization.</p>
+        </div>
+      </div>
+
+      <div class="metric-bar">
+        <span class="metric-label">Projected Impact</span>
+        <div class="metric-items">
+          <div class="metric-item"><div class="val">↑ ~40%</div><div class="desc">First-session engagement</div></div>
+          <div class="metric-item"><div class="val">↓ ~60%</div><div class="desc">Immediate bounce from All tab</div></div>
+          <div class="metric-item"><div class="val">↑ 1</div><div class="desc">Trust signal (app feels reliable)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Issue 2 ── -->
+  <div class="issue">
+    <div class="issue-inner">
+      <div class="issue-header">
+        <div class="issue-number">2</div>
+        <div class="issue-title-block">
+          <span class="issue-severity sev-critical">Critical</span>
+          <h2 class="issue-title">Toggle OFF looks like toggle ON</h2>
+          <p class="issue-subtitle">The East Coast &amp; West Coast switches use near-identical dark styling for both states</p>
+        </div>
+      </div>
+
+      <div class="toggle-compare">
+        <div class="toggle-example">
+          <span class="te-label">Current — OFF state</span>
+          <div class="toggle-row-demo">
+            <div class="mock-toggle off"></div>
+            <span style="font-size:13px;">East Coast</span>
+            <span style="font-size:11px;color:#c0392b;font-weight:600;margin-left:8px;">← Looks "on"</span>
+          </div>
+          <div class="toggle-row-demo">
+            <div class="mock-toggle off"></div>
+            <span style="font-size:13px;">West Coast</span>
+            <span style="font-size:11px;color:#c0392b;font-weight:600;margin-left:8px;">← Also looks "on"</span>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;font-size:20px;color:#999;">→</div>
+
+        <div class="toggle-example">
+          <span class="te-label">Fixed — clear states</span>
+          <div class="toggle-row-demo">
+            <div class="mock-toggle off" style="background:#d4d0c8;"></div>
+            <span style="font-size:13px;">East Coast</span>
+            <span style="font-size:11px;color:#3d7a4f;font-weight:600;margin-left:8px;">← Clearly "off"</span>
+          </div>
+          <div class="toggle-row-demo">
+            <div class="mock-toggle on"></div>
+            <span style="font-size:13px;">West Coast</span>
+            <span style="font-size:11px;color:#3d7a4f;font-weight:600;margin-left:8px;">← Clearly "on"</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="col-block what">
+          <h4>What's broken</h4>
+          <p>The Chakra UI switch components use a very dark (<code>#2d2d2d</code>) background in the unchecked state. Visually, this reads as "active" or "on" to most users — dark with a white thumb looks like an engaged toggle, not a disabled one.</p>
+        </div>
+        <div class="col-block why">
+          <h4>Why it matters</h4>
+          <p>Users applying filters need confidence that they know what's active. A toggle that looks permanently "on" makes users distrust whether their filter actions did anything — especially when the card grid doesn't visually change.</p>
+        </div>
+        <div class="col-block fix">
+          <h4>The fix</h4>
+          <p>Set the unchecked track color to a clearly neutral gray (<code>#d4d0c8</code> or similar). Use the brand green (<code>#3d7a4f</code>) for checked. This is a two-line Chakra theme override — no component refactor needed.</p>
+        </div>
+      </div>
+
+      <div class="metric-bar">
+        <span class="metric-label">Projected Impact</span>
+        <div class="metric-items">
+          <div class="metric-item"><div class="val">↑ ~25%</div><div class="desc">Filter interaction confidence</div></div>
+          <div class="metric-item"><div class="val">↓ ~30%</div><div class="desc">Erroneous toggle-off events</div></div>
+          <div class="metric-item"><div class="val">1 day</div><div class="desc">Engineering effort</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Issue 3 ── -->
+  <div class="issue">
+    <div class="issue-inner">
+      <div class="issue-header">
+        <div class="issue-number">3</div>
+        <div class="issue-title-block">
+          <span class="issue-severity sev-high">High</span>
+          <h2 class="issue-title">"Clear" navigates away instead of clearing</h2>
+          <p class="issue-subtitle">Clicking Clear filters redirects to <code>/colleges?tab=discover</code> — abandoning the user's current tab</p>
+        </div>
+      </div>
+
+      <div class="architecture-diagram">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#999;margin-bottom:12px;">Observed behavior flow</div>
+        <div class="arch-row">
+          <div class="arch-icon">①</div>
+          <div class="arch-name">User lands on All tab → filters are present</div>
+          <div class="arch-tag at-filter">Expected state</div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-icon">②</div>
+          <div class="arch-name">User clicks "Clear" to reset filters</div>
+          <div class="arch-tag at-filter">Intent: reset</div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-icon">③</div>
+          <div class="arch-name">App navigates to <code>/colleges?tab=discover</code></div>
+          <div class="arch-tag at-bug">Bug: redirect</div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-icon">④</div>
+          <div class="arch-name">User is on the wrong tab, filters appear reset but user is lost</div>
+          <div class="arch-tag at-bug">Broken state</div>
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="col-block what">
+          <h4>What's broken</h4>
+          <p>The "Clear" button fires a route change to <code>?tab=discover</code> instead of resetting filter state in place. Users attempting to clear filters on the All tab are silently moved to a different view.</p>
+        </div>
+        <div class="col-block why">
+          <h4>Why it matters</h4>
+          <p>Filter reset is a high-intent action — users are actively trying to change what they see. Being transported to a different tab mid-action breaks flow, causes confusion ("where did All go?"), and erodes trust in interactive controls.</p>
+        </div>
+        <div class="col-block fix">
+          <h4>The fix</h4>
+          <p>Clear should reset filter state to defaults without changing route. Persist the active tab through the reset. Optionally show a "Filters cleared" toast. Remove any router.push call in the clear handler — state reset only.</p>
+        </div>
+      </div>
+
+      <div class="metric-bar">
+        <span class="metric-label">Projected Impact</span>
+        <div class="metric-items">
+          <div class="metric-item"><div class="val">↓ 100%</div><div class="desc">Unintended tab switches</div></div>
+          <div class="metric-item"><div class="val">↑ ~20%</div><div class="desc">Filter retry rate (stayed in All)</div></div>
+          <div class="metric-item"><div class="val">½ day</div><div class="desc">Engineering effort</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Issue 4 ── -->
+  <div class="issue">
+    <div class="issue-inner">
+      <div class="issue-header">
+        <div class="issue-number">4</div>
+        <div class="issue-title-block">
+          <span class="issue-severity sev-high">High</span>
+          <h2 class="issue-title">Sort By is buried inside Filter By</h2>
+          <p class="issue-subtitle">Two distinct UX jobs share one sidebar — with duplicate section names that compound the confusion</p>
+        </div>
+      </div>
+
+      <div class="architecture-diagram">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#999;margin-bottom:12px;">Current sidebar information architecture</div>
+        <div class="arch-row">
+          <div class="arch-icon">📂</div>
+          <div class="arch-name" style="font-weight:700;">Filter by</div>
+          <div class="arch-tag at-filter">Section header</div>
+        </div>
+        <div class="arch-row arch-indent">
+          <div class="arch-icon">↳</div>
+          <div class="arch-name">Select states / East Coast / West Coast</div>
+          <div class="arch-tag at-filter">Filter</div>
+        </div>
+        <div class="arch-row arch-indent">
+          <div class="arch-icon">↳</div>
+          <div class="arch-name">Sort By → Financial / Campus / Academic</div>
+          <div class="arch-tag at-sort">Sort (misplaced)</div>
+        </div>
+        <div class="arch-row arch-indent">
+          <div class="arch-icon">↳</div>
+          <div class="arch-name">Campus Detail → Institution setting + enrollment</div>
+          <div class="arch-tag at-filter">Filter</div>
+        </div>
+        <div class="arch-row arch-indent">
+          <div class="arch-icon">↳</div>
+          <div class="arch-name">Financial → Alumni Starting Salary</div>
+          <div class="arch-tag at-filter">Filter</div>
+        </div>
+        <div class="arch-row arch-indent">
+          <div class="arch-icon">↳</div>
+          <div class="arch-name">Academics → GPA / SAT / ACT</div>
+          <div class="arch-tag at-filter">Filter</div>
+        </div>
+        <div style="margin-top:12px;background:#fef3e2;border:1px solid #f5d68a;border-radius:6px;padding:10px 12px;font-size:11px;color:#b86b00;font-weight:600;">
+          ⚠ "Financial" and "Campus/Academic" appear as both Sort By sub-categories AND top-level filter sections — identical names, completely different functions.
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="col-block what">
+          <h4>What's broken</h4>
+          <p>Sort By is a collapsed accordion item inside the Filter By sidebar. Expanding it reveals sub-dropdowns named Financial, Campus, Academic — the same names as the three filter sections immediately below Sort By in the same sidebar.</p>
+        </div>
+        <div class="col-block why">
+          <h4>Why it matters</h4>
+          <p>Sorting and filtering are conceptually different actions. A student who wants to "sort by affordability" shouldn't have to hunt inside a filter panel. Duplicate names for different functions cause decision paralysis and make the sidebar feel disorganized.</p>
+        </div>
+        <div class="col-block fix">
+          <h4>The fix</h4>
+          <p>Move Sort By to a standalone control near the results list (top-right of the card grid, adjacent to the Status dropdown). Rename Sort By sub-options to avoid collision: "Sort by Cost," "Sort by Campus Size," "Sort by GPA Requirement." This separates two jobs into two clear zones.</p>
+        </div>
+      </div>
+
+      <div class="metric-bar">
+        <span class="metric-label">Projected Impact</span>
+        <div class="metric-items">
+          <div class="metric-item"><div class="val">↑ ~35%</div><div class="desc">Sort feature discoverability</div></div>
+          <div class="metric-item"><div class="val">↓ ~50%</div><div class="desc">Filter sidebar cognitive load</div></div>
+          <div class="metric-item"><div class="val">↑ ~15%</div><div class="desc">Task completion (find school by cost)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Issue 5 ── -->
+  <div class="issue">
+    <div class="issue-inner">
+      <div class="issue-header">
+        <div class="issue-number">5</div>
+        <div class="issue-title-block">
+          <span class="issue-severity sev-medium">Medium</span>
+          <h2 class="issue-title">Match scores don't discriminate enough</h2>
+          <p class="issue-subtitle">Multiple unrelated schools share the same match %, flattening the algorithm's signal</p>
+        </div>
+      </div>
+
+      <!-- Card grid showing duplicate match scores -->
+      <div class="screenshot-zone">
+        <div class="browser-chrome">
+          <div class="browser-dots">
+            <span class="bd-red"></span><span class="bd-yellow"></span><span class="bd-green"></span>
+          </div>
+          <div class="browser-url">app.kollegio.ai/colleges?tab=discover</div>
+        </div>
+        <div class="ui-mockup" style="padding:16px;">
+          <div class="mock-card-grid" style="grid-template-columns:repeat(3,1fr); gap:10px;">
+            <div class="mock-card" style="border:2px solid #1a3a2a;">
+              <div style="width:32px;height:32px;background:#1a3a2a;border-radius:6px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;font-weight:800;">BYU</div>
+              <div class="mock-card-name">Brigham Young Univ.</div>
+              <div class="mock-card-loc">Provo, UT</div>
+              <span class="mock-badge badge-target">Target</span>
+              <div class="mock-match">100% Match</div>
+            </div>
+            <div class="mock-card" style="border:2px solid var(--amber);position:relative;">
+              <div style="position:absolute;top:-8px;right:8px;background:var(--amber);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;">SAME %</div>
+              <div style="width:32px;height:32px;background:#8a4a2a;border-radius:6px;margin-bottom:8px;"></div>
+              <div class="mock-card-name">U. Ana G. Mendez — Carolina</div>
+              <div class="mock-card-loc">Carolina, PR</div>
+              <span class="mock-badge badge-safety">Safety</span>
+              <div class="mock-match" style="color:var(--amber);">71% Match</div>
+            </div>
+            <div class="mock-card" style="border:2px solid var(--amber);position:relative;">
+              <div style="position:absolute;top:-8px;right:8px;background:var(--amber);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;">SAME %</div>
+              <div style="width:32px;height:32px;background:#6a5a8a;border-radius:6px;margin-bottom:8px;"></div>
+              <div class="mock-card-name">U. Ana G. Mendez — Gurabo</div>
+              <div class="mock-card-loc">Gurabo, PR</div>
+              <span class="mock-badge badge-safety">Safety</span>
+              <div class="mock-match" style="color:var(--amber);">71% Match</div>
+            </div>
+            <div class="mock-card" style="border:2px solid var(--amber);position:relative;">
+              <div style="position:absolute;top:-8px;right:8px;background:var(--amber);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;">SAME %</div>
+              <div style="width:32px;height:32px;background:#2a4a6a;border-radius:6px;margin-bottom:8px;"></div>
+              <div class="mock-card-name">University of Florida</div>
+              <div class="mock-card-loc">Gainesville, FL</div>
+              <span class="mock-badge badge-reach">Reach</span>
+              <div class="mock-match" style="color:var(--amber);">71% Match</div>
+            </div>
+            <div class="mock-card" style="border:2px solid var(--amber);position:relative;">
+              <div style="position:absolute;top:-8px;right:8px;background:var(--amber);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;">SAME %</div>
+              <div style="width:32px;height:32px;background:#4a2a6a;border-radius:6px;margin-bottom:8px;"></div>
+              <div class="mock-card-name">University of Georgia</div>
+              <div class="mock-card-loc">Athens, GA</div>
+              <span class="mock-badge badge-target">Target</span>
+              <div class="mock-match" style="color:var(--amber);">71% Match</div>
+            </div>
+            <div class="mock-card" style="opacity:0.5;">
+              <div style="width:32px;height:32px;background:#aaa;border-radius:6px;margin-bottom:8px;"></div>
+              <div class="mock-card-name">University of Washington</div>
+              <div class="mock-card-loc">Seattle, WA</div>
+              <span class="mock-badge badge-target">Target</span>
+              <div class="mock-match" style="color:#aaa;">68% Match</div>
+            </div>
+          </div>
+          <div style="margin-top:12px;background:#fef3e2;border:1px solid #f5d68a;border-radius:6px;padding:10px 12px;font-size:11px;color:#b86b00;font-weight:600;">
+            ⚠ 4 of the top 6 results share exactly 71% match — including two campuses of the same university system and schools with wildly different selectivity profiles.
+          </div>
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="col-block what">
+          <h4>What's broken</h4>
+          <p>The Discover tab shows 4 of the top 6 recommended schools at exactly 71% match — including two sister campuses of the same Puerto Rico university system and schools with 24% vs. 53% admission rates. A Safety, a Target, and a Reach all read as equally matched.</p>
+        </div>
+        <div class="col-block why">
+          <h4>Why it matters</h4>
+          <p>The match score is the product's core value proposition. If users see identical scores for very different schools, they lose faith in the algorithm. Why would anyone trust 71% as meaningful if UF and a Puerto Rico community campus get the same number?</p>
+        </div>
+        <div class="col-block fix">
+          <h4>The fix</h4>
+          <p>Increase score resolution (show decimals, or use a richer model that avoids ties). Group sister campuses under a single parent institution entry. Add a tooltip or breakdown showing <em>why</em> the match is 71% — which factors drove it. Transparency builds trust even when scores are imperfect.</p>
+        </div>
+      </div>
+
+      <div class="metric-bar">
+        <span class="metric-label">Projected Impact</span>
+        <div class="metric-items">
+          <div class="metric-item"><div class="val">↑ ~30%</div><div class="desc">Match score trust rating</div></div>
+          <div class="metric-item"><div class="val">↑ ~20%</div><div class="desc">Add-to-list conversion</div></div>
+          <div class="metric-item"><div class="val">↓ ~40%</div><div class="desc">Duplicate campus noise in results</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════ EXTENSION PROPOSAL ══════════ -->
+<section class="extension">
+  <div class="extension-inner">
+    <p class="section-label">Product Proposal</p>
+    <h2>The <span>Kollegio Browser Extension</span><br />— your college research co-pilot</h2>
+    <p class="sub">
+      Every student researching colleges visits school websites, Reddit threads, Niche, Unigo, and
+      College Confidential. Right now, Kollegio is absent from that research journey.
+      A browser extension changes that — bringing match scores, fit signals, and action items
+      directly into the pages students are already visiting.
+    </p>
+
+    <div class="ext-features">
+      <div class="ext-feature">
+        <div class="icon">🎯</div>
+        <h4>Instant Match Overlay</h4>
+        <p>When a student visits mit.edu, Harvard.edu, or any college website, a sidebar shows their personalized match score, status badge, and key stats — without opening Kollegio.</p>
+      </div>
+      <div class="ext-feature">
+        <div class="icon">📊</div>
+        <h4>Compare Signal</h4>
+        <p>On Reddit or College Confidential, highlight any school name and get an instant tooltip: match %, cost after aid, admission rate, and "Add to My List" — one click.</p>
+      </div>
+      <div class="ext-feature">
+        <div class="icon">📝</div>
+        <h4>Essay Context Pull</h4>
+        <p>Visiting a school's "Why Us" page? The extension surfaces the user's existing "Why [School]" essay draft from Kollegio Essays — keeping context together during research.</p>
+      </div>
+      <div class="ext-feature">
+        <div class="icon">⏰</div>
+        <h4>Deadline Watchdog</h4>
+        <p>When a student opens a college application portal, the extension reads the URL pattern and cross-references their Kollegio Planner — surfacing deadline proximity and remaining tasks.</p>
+      </div>
+      <div class="ext-feature">
+        <div class="icon">💰</div>
+        <h4>Aid & Scholarship Scout</h4>
+        <p>On scholarship listing sites, the extension auto-flags awards already in Kollegio Scholarships, prevents duplicates, and surfaces new matches the student hasn't seen.</p>
+      </div>
+      <div class="ext-feature">
+        <div class="icon">🔒</div>
+        <h4>Private by Default</h4>
+        <p>Extension only reads the current URL and page title — never the full page content. Match data comes from Kollegio's own servers. No student data leaves the Kollegio ecosystem.</p>
+      </div>
+    </div>
+
+    <!-- ── UX Flow ── -->
+    <div class="ux-flow">
+      <div class="ux-step">
+        <div class="ux-step-icon">
+          🌐
+          <span class="ux-step-num">1</span>
+        </div>
+        <div class="ux-step-title">Visit any .edu</div>
+        <div class="ux-step-sub">A small tab appears on the right edge — silent, out of the way</div>
+      </div>
+      <div class="ux-step">
+        <div class="ux-step-icon">
+          👆
+          <span class="ux-step-num">2</span>
+        </div>
+        <div class="ux-step-title">Click CHECK FIT</div>
+        <div class="ux-step-sub">Panel slides in and analyzes your fit against the school</div>
+      </div>
+      <div class="ux-step">
+        <div class="ux-step-icon">
+          ✅
+          <span class="ux-step-num">3</span>
+        </div>
+        <div class="ux-step-title">See your full analysis</div>
+        <div class="ux-step-sub">Score ring, sub-scores, checklist, profile compare — all in 1.5s</div>
+      </div>
+    </div>
+
+    <!-- ── Browser scene with actual panel ── -->
+    <div class="kf-browser-scene">
+      <div class="kf-browser-bar">
+        <div class="kf-browser-dots">
+          <span class="r"></span><span class="y"></span><span class="g"></span>
+        </div>
+        <div class="kf-browser-url">harvard.edu</div>
+      </div>
+      <div class="kf-browser-content">
+
+        <!-- Left: harvard.edu page -->
+        <div class="kf-page-bg">
+          <div class="kf-page-content">
+            <div class="kf-page-crest">🛡</div>
+            <div class="kf-page-headline">Harvard University</div>
+            <div class="kf-page-sub">CAMBRIDGE, MA &nbsp;·&nbsp; EST. 1636</div>
+          </div>
+        </div>
+
+        <!-- Right: Kollegio Fit panel -->
+        <div class="kf-panel-mock">
+
+          <!-- Header -->
+          <div class="kf-mock-header">
+            <div class="kf-mock-top">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <line x1="8" y1="1.5" x2="8" y2="14.5" stroke="#4db87a" stroke-width="2" stroke-linecap="round"/>
+                <line x1="1.5" y1="8" x2="14.5" y2="8" stroke="#4db87a" stroke-width="2" stroke-linecap="round"/>
+                <line x1="3.2" y1="3.2" x2="12.8" y2="12.8" stroke="#4db87a" stroke-width="2" stroke-linecap="round"/>
+                <line x1="12.8" y1="3.2" x2="3.2" y2="12.8" stroke="#4db87a" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="kf-mock-brand">kollegio</span>
+              <span class="kf-mock-brand-label">fit</span>
+              <span class="kf-mock-close">✕</span>
+            </div>
+            <div class="kf-mock-college">
+              <div class="kf-mock-college-name">Harvard University</div>
+              <div>
+                <span class="kf-mock-badge">↑ Reach</span>
+                <span class="kf-mock-loc">📍 Cambridge, MA</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="kf-mock-body">
+
+            <!-- Fit ring -->
+            <div class="kf-mock-section">
+              <div class="kf-mock-score-wrap">
+                <div class="kf-mock-ring-container">
+                  <svg class="kf-mock-ring" viewBox="0 0 88 88">
+                    <circle class="kf-mock-ring-track" cx="44" cy="44" r="38"/>
+                    <circle class="kf-mock-ring-fill" cx="44" cy="44" r="38"/>
+                  </svg>
+                  <div class="kf-mock-ring-inner">
+                    <span class="kf-mock-ring-pct">78%</span>
+                    <span class="kf-mock-ring-lbl">Overall Fit</span>
+                  </div>
+                </div>
+                <div class="kf-mock-subs">
+                  <div class="kf-mock-sub">
+                    <div class="kf-mock-sub-dot a"></div>
+                    <span class="kf-mock-sub-lbl">Academic</span>
+                    <div class="kf-mock-bar-track"><div class="kf-mock-bar a"></div></div>
+                    <span class="kf-mock-sub-pct">85%</span>
+                  </div>
+                  <div class="kf-mock-sub">
+                    <div class="kf-mock-sub-dot f"></div>
+                    <span class="kf-mock-sub-lbl">Financial</span>
+                    <div class="kf-mock-bar-track"><div class="kf-mock-bar f"></div></div>
+                    <span class="kf-mock-sub-pct">68%</span>
+                  </div>
+                  <div class="kf-mock-sub">
+                    <div class="kf-mock-sub-dot v"></div>
+                    <span class="kf-mock-sub-lbl">Vibe</span>
+                    <div class="kf-mock-bar-track"><div class="kf-mock-bar v"></div></div>
+                    <span class="kf-mock-sub-pct">81%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick stats -->
+            <div class="kf-mock-section">
+              <div class="kf-mock-section-title">Quick Stats</div>
+              <div class="kf-mock-stats-grid">
+                <div class="kf-mock-stat"><div class="kf-mock-stat-val">3.4%</div><div class="kf-mock-stat-lbl">Acceptance</div></div>
+                <div class="kf-mock-stat"><div class="kf-mock-stat-val">$55k/yr</div><div class="kf-mock-stat-lbl">Avg Aid</div></div>
+                <div class="kf-mock-stat"><div class="kf-mock-stat-val">Urban</div><div class="kf-mock-stat-lbl">Setting</div></div>
+                <div class="kf-mock-stat"><div class="kf-mock-stat-val">23,731</div><div class="kf-mock-stat-lbl">Students</div></div>
+              </div>
+              <div class="kf-mock-chips">
+                <span class="kf-mock-chip">Economics</span>
+                <span class="kf-mock-chip">Pol. Science</span>
+                <span class="kf-mock-chip">Biology</span>
+                <span class="kf-mock-chip">CS</span>
+              </div>
+            </div>
+
+            <!-- Checklist -->
+            <div class="kf-mock-section">
+              <div class="kf-mock-section-title">Application Checklist</div>
+              <div class="kf-mock-check-item">
+                <div class="kf-mock-check-icon kfi-essay">✎</div>
+                <div>
+                  <div class="kf-mock-check-lbl">3 Essays Required</div>
+                  <div class="kf-mock-check-sub">650 + 150 + 150 words</div>
+                </div>
+              </div>
+              <div class="kf-mock-check-item">
+                <div class="kf-mock-check-icon kfi-test">◎</div>
+                <div>
+                  <div class="kf-mock-check-lbl">Test Scores</div>
+                  <div class="kf-mock-check-sub">SAT 1580+ or ACT 35+</div>
+                </div>
+              </div>
+              <div class="kf-mock-check-item">
+                <div class="kf-mock-check-icon kfi-dead">⏱</div>
+                <div>
+                  <div class="kf-mock-check-lbl">Regular Decision Deadline</div>
+                  <div class="kf-mock-check-sub">Jan 1, 2026 <span class="kf-mock-today">275 days</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="kf-mock-actions">
+              <div class="kf-mock-btn">✓ Saved to Kollegio</div>
+            </div>
+
+          </div><!-- /body -->
+
+          <!-- Footer -->
+          <div class="kf-mock-footer">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <line x1="5" y1="1" x2="5" y2="9" stroke="#4db87a" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="1" y1="5" x2="9" y2="5" stroke="#4db87a" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="2" y1="2" x2="8" y2="8" stroke="#4db87a" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="8" y1="2" x2="2" y2="8" stroke="#4db87a" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="kf-mock-footer-txt">Powered by</span>
+            <span class="kf-mock-footer-brand">Kollegio</span>
+          </div>
+
+        </div><!-- /panel -->
+      </div><!-- /browser-content -->
+    </div><!-- /browser-scene -->
+
+    <!-- ── Collapsed tab explainer ── -->
+    <div class="kf-tab-row">
+      <div class="kf-tab-preview">
+        <div class="kf-tab-preview-inner">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <line x1="7" y1="1" x2="7" y2="13" stroke="#4db87a" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="1" y1="7" x2="13" y2="7" stroke="#4db87a" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="2.8" y1="2.8" x2="11.2" y2="11.2" stroke="#4db87a" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="11.2" y1="2.8" x2="2.8" y2="11.2" stroke="#4db87a" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <div class="kf-tab-preview-score">78%</div>
+          <div class="kf-tab-preview-label">CHECK<br>FIT</div>
+        </div>
+      </div>
+      <div class="kf-tab-desc">
+        <strong>On every .edu page, only this tab is visible by default</strong> — a compact dark-green card docked to the right edge showing the score. It never gets in the way. Students click when they want the analysis.
+      </div>
+    </div>
+
+    <!-- ── Demo instructions ── -->
+    <div class="demo-box">
+      <div class="demo-box-title">⚡ This is a working extension — try it yourself</div>
+      <div class="demo-steps">
+        <div class="demo-step">
+          <div class="demo-step-n">1</div>
+          <div>Open Chrome → go to <code>chrome://extensions</code> → enable <strong>Developer Mode</strong> (top right toggle)</div>
+        </div>
+        <div class="demo-step">
+          <div class="demo-step-n">2</div>
+          <div>Click <strong>Load Unpacked</strong> → select the <code>extension/</code> folder from this project</div>
+        </div>
+        <div class="demo-step">
+          <div class="demo-step-n">3</div>
+          <div>Navigate to <code>harvard.edu</code>, <code>mit.edu</code>, <code>nyu.edu</code>, or any other <code>.edu</code> site</div>
+        </div>
+        <div class="demo-step">
+          <div class="demo-step-n">4</div>
+          <div>Look for the <strong>dark green CHECK FIT tab</strong> on the right edge of the screen → click it</div>
+        </div>
+        <div class="demo-step">
+          <div class="demo-step-n">5</div>
+          <div>Watch the analysis run and your full fit score appear — ring, sub-scores, checklist, profile compare</div>
+        </div>
+      </div>
+      <div class="demo-note">
+        <strong>10 schools loaded:</strong> Harvard, MIT, Stanford, UChicago, NYU, BYU, UMich, Georgia Tech, UCLA, CMU. Works on any other <code>.edu</code> domain too (shows generic data). Built in MV3 — no backend, no server, all local.
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:24px;margin-top:8px;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#7a9e88;margin-bottom:16px;">Why this wins</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;font-size:13px;color:#a8c9b3;">
+        <div>
+          <div style="font-size:18px;font-weight:800;color:#7ec89a;margin-bottom:4px;">3–5×</div>
+          weekly active sessions by meeting students where they research
+        </div>
+        <div>
+          <div style="font-size:18px;font-weight:800;color:#7ec89a;margin-bottom:4px;">Platform moat</div>
+          Embedded in research workflow = much harder to replace than a tab users forget to open
+        </div>
+        <div>
+          <div style="font-size:18px;font-weight:800;color:#7ec89a;margin-bottom:4px;">Viral vector</div>
+          "What's that popup?" is a natural word-of-mouth moment in school library study sessions
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CLOSE ══════════ -->
+<section class="close">
+  <div class="close-inner">
+    <h2>The product vision is already here.<br />These fixes clear the path to it.</h2>
+    <p>
+      Kollegio's core loop — quiz → match → list → plan — is well-designed.
+      The issues above are implementation gaps, not strategy gaps.
+      Fix the All tab load, clean up the toggle states, move Sort By out of Filter By,
+      resolve the Clear button redirect, and tighten the match score signal.
+      Then ship the extension to own the research workflow entirely.
+      That's the product that justifies the mission.
+    </p>
+  </div>
+</section>
+
+</body>
+</html>
